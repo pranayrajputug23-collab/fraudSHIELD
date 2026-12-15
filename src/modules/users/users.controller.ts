@@ -11,9 +11,9 @@ import { UsersService } from './users.service';
 @Controller('users')
 export class UsersController {
   constructor(private readonly users: UsersService) {}
-  @Get('me') @UseGuards(JwtAuthGuard) @ApiBearerAuth() @ApiOperation({ summary: 'Get the authenticated user profile' })
+  @Get('me') @UseGuards(JwtAuthGuard) @ApiBearerAuth('access-token') @ApiOperation({ summary: 'Get the authenticated user profile' })
   me(@Req() req: Request & { user: { id: string } }) { return this.users.findById(req.user.id); }
 
-  @Get('role-check') @UseGuards(JwtAuthGuard, RolesGuard) @Roles(UserRole.ADMIN, UserRole.ANALYST) @ApiBearerAuth()
+  @Get('role-check') @UseGuards(JwtAuthGuard, RolesGuard) @Roles(UserRole.ADMIN, UserRole.ANALYST) @ApiBearerAuth('access-token')
   roleCheck() { return { allowed: true }; }
 }

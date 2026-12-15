@@ -11,7 +11,7 @@ import { FraudAlertsService } from './fraud-alerts.service';
 
 type AuthRequest = Request & { user: { id: string; role: UserRole } };
 @ApiTags('fraud-alerts')
-@ApiBearerAuth()
+@ApiBearerAuth('access-token')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(UserRole.ADMIN, UserRole.ANALYST)
 @Controller('fraud-alerts')

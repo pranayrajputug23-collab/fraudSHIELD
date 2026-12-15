@@ -11,7 +11,7 @@ import { UpdateFraudRuleStatusDto } from './dto/update-fraud-rule-status.dto';
 import { FraudRulesService } from './fraud-rules.service';
 
 @ApiTags('fraud-rules')
-@ApiBearerAuth()
+@ApiBearerAuth('access-token')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('fraud-rules')
 export class FraudRulesController {

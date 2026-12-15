@@ -10,7 +10,7 @@ import { RiskEngineService } from '../risk-engine/risk-engine.service';
 type AuthRequest = Request & { user: { id: string; role: import('@prisma/client').UserRole } };
 
 @ApiTags('transactions')
-@ApiBearerAuth()
+@ApiBearerAuth('access-token')
 @UseGuards(JwtAuthGuard)
 @Controller('transactions')
 export class TransactionsController {
