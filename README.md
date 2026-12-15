@@ -122,17 +122,17 @@ Configure these service environment variables in Render:
 | `JWT_EXPIRES_IN` | No | Defaults to `15m`. |
 | `NODE_ENV` | Recommended | Set to `production`. |
 | `PORT` | Render-managed | Render provides this to the service. |
-| `DIRECT_URL` | For automated migrations | Neon **direct** connection URI, kept separate from the pooled runtime URL. |
+| `DATABASE_URL_UNPOOLED` | Yes, for Prisma CLI/migrations | Neon **direct** connection URI for the same project and branch as `DATABASE_URL`. |
 
 Redis is not required by the current application at runtime; no Redis variables or service are needed on Render. PostgreSQL variables beginning with `POSTGRES_` are only used by the local Docker Compose stack.
 
-Prisma Client generation is included in the build command and does not connect to the database. For deployment, apply the checked-in migrations with `prisma migrate deploy`; never use `migrate dev` against production. When using Neon's pooled `DATABASE_URL`, configure `DIRECT_URL` to Neon's direct endpoint and use this as Render's pre-deploy command (or run it once from a trusted deployment shell):
+Prisma Client generation is included in the build command and does not connect to the database. For deployment, apply the checked-in migrations with `prisma migrate deploy`; never use `migrate dev` against production. The Prisma schema uses `DATABASE_URL` for runtime connections and `DATABASE_URL_UNPOOLED` for Prisma CLI operations such as migrations. Set both to the same Neon project and branch, using Neon's pooled endpoint for runtime and direct endpoint for migrations. The pre-deploy command is:
 
 ```sh
-DATABASE_URL="$DIRECT_URL" npm run prisma:migrate:deploy
+npm run prisma:migrate:deploy
 ```
 
-This directs only the migration process to the direct connection while the running API continues using the pooled URL. Run migrations before directing production traffic to a newly provisioned database. Prisma 6 supports a distinct direct URL for migration operations when the runtime URL uses a pooler; this project keeps the schema unchanged and supplies the direct URL only to the migration command.
+Prisma Migrate uses the direct URL while the running API continues using the pooled URL. Run migrations before directing production traffic to a newly provisioned database.
 
 The existing multi-stage `Dockerfile` can be deployed as a Render Docker web service; Render builds it and runs its `CMD`. Its exposed port metadata is `10000`, Render's default, while the application still binds to the injected `PORT`. Native Node deployment is recommended for this project because it uses the existing npm build/start scripts and avoids maintaining a separate runtime-image deployment path. Docker Compose remains intended for local PostgreSQL/Redis development.
 
