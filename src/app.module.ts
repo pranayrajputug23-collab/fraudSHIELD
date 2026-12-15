@@ -10,6 +10,7 @@ import { RiskEngineModule } from './modules/risk-engine/risk-engine.module';
 import { FraudRulesModule } from './modules/fraud-rules/fraud-rules.module';
 import { FraudAlertsModule } from './modules/fraud-alerts/fraud-alerts.module';
 import { AllExceptionsFilter } from './shared/filters/all-exceptions.filter';
+import { AppController } from './app.controller';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { AllExceptionsFilter } from './shared/filters/all-exceptions.filter';
     FraudRulesModule,
     FraudAlertsModule,
   ],
+  controllers: [AppController],
   providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }],
 })
 export class AppModule {}
