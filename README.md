@@ -245,3 +245,16 @@ Unit tests live beside their source modules under `src/`. Supertest e2e tests li
 - Calibrate rules and thresholds with suitable labeled data before any real-world use.
 
 These are future directions only; Redis queues, analyst assignment, investigation notes, and machine-learning fraud detection are not implemented.
+
+## Dashboard frontend
+
+The `frontend/` directory contains a separate Next.js dashboard that integrates with this API. Start the backend on port 3100, then run:
+
+```powershell
+cd frontend
+npm.cmd install
+Copy-Item .env.example .env.local
+npm.cmd run dev
+```
+
+Open `http://localhost:3000`. The frontend `.env.example` points to `https://fraudshield-y5l3.onrender.com/api`; set `NEXT_PUBLIC_API_URL=http://localhost:3100/api` in `frontend/.env.local` when using a local backend. See [frontend/README.md](frontend/README.md) for page, role, and deployment details. Dashboard summaries derived from a limited set of transactions or risk assessments are labeled as samples because the backend does not expose aggregate analytics.
