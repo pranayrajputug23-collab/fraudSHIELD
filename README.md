@@ -2,6 +2,15 @@
 
 FraudShield is a modular REST backend that records financial transactions, evaluates them with configurable deterministic fraud rules, and creates risk assessments and fraud alerts. It is a portfolio project, not a production fraud service: scores are heuristics, not calibrated probabilities, and the project does not include machine learning or payment settlement.
 
+## Live Demo
+
+**[Open the FraudShield dashboard](https://fraudshield-1-bwap.onrender.com)**
+
+- Frontend website: [https://fraudshield-1-bwap.onrender.com](https://fraudshield-1-bwap.onrender.com)
+- Backend API: [https://fraudshield-y5l3.onrender.com](https://fraudshield-y5l3.onrender.com)
+- Swagger API documentation: [https://fraudshield-y5l3.onrender.com/api/docs](https://fraudshield-y5l3.onrender.com/api/docs)
+- Backend health check: [https://fraudshield-y5l3.onrender.com/api/health](https://fraudshield-y5l3.onrender.com/api/health)
+
 ## Features
 
 - JWT registration, login, protected user profiles, and role-based access (`USER`, `ANALYST`, `ADMIN`).
